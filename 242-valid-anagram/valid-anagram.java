@@ -1,14 +1,17 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        if(s.length() != t.length()){
-            return false;
+        Map<Character,Integer> count = new HashMap<>();
+        for(char c : s.toCharArray()){
+            count.merge(c,1, Integer::sum);
         }
-        char [] a = s.toCharArray();
-        char [] a1 = t.toCharArray();
-        Arrays.sort(a);
-        Arrays.sort(a1);
-        s = new String(a);
-        t =  new String(a1);
-        return(s.equals(t));
+        for(char c : t.toCharArray()){
+            count.merge(c,-1,Integer::sum);
+        }
+        for(int v : count.values()){
+            if(v!=0){
+                return false;
+            }
+        }
+        return true;
     }
 }
